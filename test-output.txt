@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/oss-upload/_pytest-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/oss-upload/winwatchdog
+collecting ... collected 32 items
+
+tests/test_watchdog.py::test_config_is_merged_with_the_defaults PASSED   [  3%]
+tests/test_watchdog.py::test_environment_variables_override_the_file PASSED [  6%]
+tests/test_watchdog.py::test_config_rejects_an_unknown_health_type PASSED [  9%]
+tests/test_watchdog.py::test_config_rejects_a_duplicate_service_name PASSED [ 12%]
+tests/test_watchdog.py::test_config_rejects_a_service_without_a_command PASSED [ 15%]
+tests/test_watchdog.py::test_http_check_reports_a_healthy_service PASSED [ 18%]
+tests/test_watchdog.py::test_http_check_fails_when_nothing_listens PASSED [ 21%]
+tests/test_watchdog.py::test_tcp_check_finds_a_listening_port PASSED     [ 25%]
+tests/test_watchdog.py::test_file_check_looks_at_the_age_of_the_file PASSED [ 28%]
+tests/test_watchdog.py::test_process_check_follows_the_process PASSED    [ 31%]
+tests/test_watchdog.py::test_build_check_returns_none_without_a_spec PASSED [ 34%]
+tests/test_watchdog.py::test_a_service_restarts_only_after_consecutive_failures PASSED [ 37%]
+tests/test_watchdog.py::test_a_healthy_service_resets_the_failure_count PASSED [ 40%]
+tests/test_watchdog.py::test_the_backoff_grows_and_is_capped PASSED      [ 43%]
+tests/test_watchdog.py::test_a_restart_does_not_happen_again_before_the_backoff_is_over PASSED [ 46%]
+tests/test_watchdog.py::test_a_service_that_should_not_be_restarted_is_only_reported PASSED [ 50%]
+tests/test_watchdog.py::test_the_watchdog_runs_one_round_over_all_services PASSED [ 53%]
+tests/test_watchdog.py::test_the_watchdog_can_run_a_finite_number_of_rounds PASSED [ 56%]
+tests/test_watchdog.py::test_only_one_watchdog_can_hold_the_lock PASSED  [ 59%]
+tests/test_watchdog.py::test_the_lock_can_be_taken_again_after_it_is_released PASSED [ 62%]
+tests/test_watchdog.py::test_a_missing_config_file_is_an_error PASSED    [ 65%]
+tests/test_watchdog.py::test_invalid_json_is_an_error PASSED             [ 68%]
+tests/test_watchdog.py::test_a_config_that_is_not_an_object_is_an_error PASSED [ 71%]
+tests/test_watchdog.py::test_services_must_be_a_list PASSED              [ 75%]
+tests/test_watchdog.py::test_a_health_check_without_its_target_is_rejected PASSED [ 78%]
+tests/test_watchdog.py::test_a_non_positive_interval_is_rejected PASSED  [ 81%]
+tests/test_watchdog.py::test_a_bad_environment_value_is_an_error PASSED  [ 84%]
+tests/test_watchdog.py::test_an_empty_service_list_runs_a_round_with_no_results PASSED [ 87%]
+tests/test_watchdog.py::test_process_check_without_a_process_is_unhealthy PASSED [ 90%]
+tests/test_watchdog.py::test_command_check_uses_the_exit_code PASSED     [ 93%]
+tests/test_watchdog.py::test_command_check_that_times_out_or_is_missing_is_unhealthy PASSED [ 96%]
+tests/test_watchdog.py::test_build_check_rejects_an_unknown_type PASSED  [100%]
+
+============================== 32 passed in 0.91s ==============================
