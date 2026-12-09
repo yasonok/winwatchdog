@@ -1,0 +1,35 @@
+{
+  "lock_port": 8099,
+  "check_interval": 15,
+  "failure_threshold": 3,
+  "backoff_initial": 10,
+  "backoff_max": 300,
+  "log_file": "~/.winwatchdog/logs/watchdog.log",
+  "python": "",
+  "start_on_boot": true,
+  "services": [
+    {
+      "name": "api",
+      "command": ["python", "server.py"],
+      "cwd": "C:/apps/api",
+      "health": {
+        "type": "http",
+        "url": "http://127.0.0.1:8080/health",
+        "timeout": 5
+      }
+    },
+    {
+      "name": "worker",
+      "command": ["python", "-m", "worker"],
+      "cwd": "C:/apps/worker",
+      "env": {
+        "WORKER_MODE": "production"
+      },
+      "health": {
+        "type": "file",
+        "path": "C:/apps/worker/data/heartbeat",
+        "max_age": 120
+      }
+    }
+  ]
+}
